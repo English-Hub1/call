@@ -1,4 +1,7 @@
 <resources>
     <string name="package_name">org.fossify.phone</string>
-    <string name="app_name">Fossify Phone</string>
+    <string name="app_name">call</string>
+    <string name="my_email">walusimbileon2@gmail.com</string>
+    <string name="my_fake_email">walusimbileon2@gmail.com</string>
+    <string name="donate_url">https://donate-to-sgss.pages.dev/</string>
 </resources>

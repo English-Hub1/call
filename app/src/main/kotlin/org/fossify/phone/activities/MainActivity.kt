@@ -574,7 +574,18 @@ class MainActivity : SimpleActivity() {
             faqItems.add(FAQItem(R.string.faq_6_title_commons, R.string.faq_6_text_commons))
         }
 
-        startAboutActivity(R.string.app_name, licenses, BuildConfig.VERSION_NAME, faqItems, true)
+        Intent(applicationContext, AboutActivity::class.java).apply {
+            putExtra(org.fossify.commons.helpers.APP_ICON_IDS, getAppIconIDs())
+            putExtra(org.fossify.commons.helpers.APP_LAUNCHER_NAME, getAppLauncherName())
+            putExtra(org.fossify.commons.helpers.APP_NAME, getString(R.string.app_name))
+            putExtra(org.fossify.commons.helpers.APP_LICENSES, licenses)
+            putExtra(org.fossify.commons.helpers.APP_VERSION_NAME, BuildConfig.VERSION_NAME)
+            putExtra(org.fossify.commons.helpers.APP_PACKAGE_NAME, packageName)
+            putExtra(org.fossify.commons.helpers.APP_REPOSITORY_NAME, getRepositoryName())
+            putExtra(org.fossify.commons.helpers.APP_FAQ, faqItems)
+            putExtra(org.fossify.commons.helpers.SHOW_FAQ_BEFORE_MAIL, true)
+            startActivity(this)
+        }
     }
 
     private fun showSortingDialog(showCustomSorting: Boolean) {

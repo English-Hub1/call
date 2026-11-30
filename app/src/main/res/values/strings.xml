@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Phone</string>
+    <string name="app_launcher_name">call</string>
     <string name="default_phone_app_prompt">Please make this app the default Phone app</string>
     <string name="allow_displaying_over_other_apps">Please allow displaying over other apps for reliable behaviour</string>
 
@@ -90,9 +90,28 @@
     <string name="faq_2_title">Why emergency calls don\'t work properly?</string>
     <string name="faq_2_text">Due to system restrictions, emergency calls can only be made through your system\'s default dialer or phone app. To ensure emergency calls work properly, you need to keep the system app installed and enabled.</string>
     <string name="faq_3_title">Why are some of my contacts missing from the app?</string>
-    <string name="faq_3_text">Fossify Phone only displays contacts that have a phone number associated with them. Contacts without a phone number are not shown in the app.</string>
+    <string name="faq_3_text">call only displays contacts that have a phone number associated with them. Contacts without a phone number are not shown in the app.</string>
     <!--
         Haven't found some strings? There's more at
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res
     -->
+
+    <!-- About & Branding Overrides -->
+    <string name="donate_to_fossify">Donate to SGSS</string>
+    <string name="donate_to_sgss">Donate to SGSS</string>
+    <string name="email_developer">Email developer at walusimbileon2@gmail.com</string>
+    <string name="faq_2_text_commons">
+        <![CDATA[
+            Yes, of course. You can spread the word about the app or give good feedback and ratings. You can also help by translating the app in a new language, or just update some existing translations.
+            Just contact us at <a href="mailto:walusimbileon2@gmail.com">walusimbileon2@gmail.com</a> if you have any questions.
+        ]]>
+    </string>
+    <string name="contributors_label">
+        <![CDATA[
+            This list contains everyone that noticeably helped this app. Translations are handled by volunteers,
+            let us know if you want to help too, or just contact us at <a href="mailto:walusimbileon2@gmail.com">walusimbileon2@gmail.com</a> if you have any questions.
+            Thanks to all contributors and other supporters!
+        ]]>
+    </string>
+    <string name="pro_app_refund">If you have any issues or questions, just contact the developer at walusimbileon2@gmail.com.</string>
 </resources>
