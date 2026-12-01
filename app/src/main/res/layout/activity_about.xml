@@ -17,12 +17,13 @@
             android:background="@color/color_primary"
             app:title="@string/about"
             app:titleTextAppearance="@style/AppTheme.ActionBar.TitleTextStyle" />
+
     </org.fossify.commons.views.MyAppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/about_nested_scrollview"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:fillViewport="true"
         android:scrollbars="none"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -33,47 +34,19 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- About / Support Section -->
             <TextView
-                android:id="@+id/about_support_label"
+                android:id="@+id/about_support_section_label"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/support" />
+                android:text="@string/about_support_section" />
 
-            <RelativeLayout
-                android:id="@+id/about_faq_holder"
-                style="@style/SettingsHolderTextViewOneLinerStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <org.fossify.commons.views.MyTextView
-                    android:id="@+id/about_faq_label"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/frequently_asked_questions" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/about_known_issues_holder"
-                style="@style/SettingsHolderTextViewOneLinerStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <org.fossify.commons.views.MyTextView
-                    android:id="@+id/about_known_issues_label"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/known_issues" />
-            </RelativeLayout>
-
-            <RelativeLayout
+            <LinearLayout
                 android:id="@+id/about_email_holder"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
                 <org.fossify.commons.views.MyTextView
                     android:id="@+id/about_email_label"
@@ -81,51 +54,24 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/email_developer" />
-            </RelativeLayout>
+
+            </LinearLayout>
 
             <include layout="@layout/divider" />
 
-            <!-- Help Us Section -->
             <TextView
-                android:id="@+id/about_help_us_label"
+                android:id="@+id/about_help_us_section_label"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/help_us" />
+                android:text="@string/about_help_us" />
 
-            <RelativeLayout
-                android:id="@+id/about_invite_holder"
-                style="@style/SettingsHolderTextViewOneLinerStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <org.fossify.commons.views.MyTextView
-                    android:id="@+id/about_invite_label"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/invite_friends" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/about_contributors_holder"
-                style="@style/SettingsHolderTextViewOneLinerStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <org.fossify.commons.views.MyTextView
-                    android:id="@+id/about_contributors_label"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/contributors" />
-            </RelativeLayout>
-
-            <RelativeLayout
+            <LinearLayout
                 android:id="@+id/about_donate_holder"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
                 <org.fossify.commons.views.MyTextView
                     android:id="@+id/about_donate_label"
@@ -133,61 +79,42 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/donate_to_sgss" />
-            </RelativeLayout>
+
+            </LinearLayout>
 
             <include layout="@layout/divider" />
 
-            <!-- Socials Section (GitHub only; Reddit and Telegram removed) -->
             <TextView
-                android:id="@+id/about_social_label"
+                android:id="@+id/about_socials_section_label"
                 style="@style/SettingsSectionLabelStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/social" />
+                android:text="@string/about_socials" />
 
-            <RelativeLayout
+            <LinearLayout
                 android:id="@+id/about_github_holder"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
                 <org.fossify.commons.views.MyTextView
                     android:id="@+id/about_github_label"
                     style="@style/SettingsTextLabelStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/github" />
-            </RelativeLayout>
+                    android:text="@string/about_github" />
+
+            </LinearLayout>
 
             <include layout="@layout/divider" />
 
-            <!-- Other Section -->
-            <TextView
-                android:id="@+id/about_other_label"
-                style="@style/SettingsSectionLabelStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/other" />
-
-            <RelativeLayout
-                android:id="@+id/about_license_holder"
+            <LinearLayout
+                android:id="@+id/about_version_holder"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <org.fossify.commons.views.MyTextView
-                    android:id="@+id/about_license_label"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/third_party_licences" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/about_version_holder"
-                style="@style/SettingsHolderTextViewStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
                 <org.fossify.commons.views.MyTextView
                     android:id="@+id/about_version_label"
@@ -195,13 +122,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content" />
 
-                <org.fossify.commons.views.MyTextView
-                    android:id="@+id/about_package_name"
-                    style="@style/SettingsTextValueStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/about_version_label" />
-            </RelativeLayout>
+            </LinearLayout>
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

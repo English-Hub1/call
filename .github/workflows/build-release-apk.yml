@@ -1,0 +1,117 @@
+name: Build APK and Publish Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_date:
+        description: 'Release date (YYYY.MM.DD, defaults to current UTC date)'
+        required: false
+        default: ''
+      repo_display_name:
+        description: 'Display name prefix for the release title'
+        required: false
+        default: 'Call'
+  push:
+    branches: [ main ]
+    paths:
+      - 'app/**'
+      - '.github/workflows/build-release-apk.yml'
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set release metadata
+        id: meta
+        run: |
+          DATE_STR="${{ github.event.inputs.release_date }}"
+          if [ -z "$DATE_STR" ]; then
+            DATE_STR=$(date -u +"%Y.%m.%d")
+          fi
+
+          NAME_PREFIX="${{ github.event.inputs.repo_display_name }}"
+          if [ -z "$NAME_PREFIX" ]; then
+            REPO_SHORT="${GITHUB_REPOSITORY#*/}"
+            NAME_PREFIX="$(echo "${REPO_SHORT:0:1}" | tr '[:lower:]' '[:upper:]')${REPO_SHORT:1}"
+          fi
+
+          echo "release_date=${DATE_STR}" >> "$GITHUB_OUTPUT"
+          echo "name_prefix=${NAME_PREFIX}" >> "$GITHUB_OUTPUT"
+          echo "tag_name=Version-${DATE_STR}" >> "$GITHUB_OUTPUT"
+          echo "release_title=${NAME_PREFIX} Version-${DATE_STR}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Generate release signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore app/release-keystore.jks \
+            -alias callkey \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass androidrelease \
+            -keypass androidrelease \
+            -dname "CN=Walusimbi-Leon, OU=SGSS, O=Call, L=Kampala, C=UG"
+
+      - name: Build Foss Release APK
+        env:
+          SIGNING_KEY_ALIAS: callkey
+          SIGNING_KEY_PASSWORD: androidrelease
+          SIGNING_STORE_FILE: release-keystore.jks
+          SIGNING_STORE_PASSWORD: androidrelease
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleFossRelease --no-daemon
+
+      - name: Package Release APK
+        id: apk
+        run: |
+          mkdir -p release-artifacts
+          APK_PATH=$(find app/build/outputs/apk/foss/release -name "*.apk" | head -n 1)
+          if [ -z "$APK_PATH" ]; then
+            echo "No APK found!"
+            exit 1
+          fi
+          OUT_APK="release-artifacts/${{ steps.meta.outputs.name_prefix }}-Version-${{ steps.meta.outputs.release_date }}.apk"
+          cp "$APK_PATH" "$OUT_APK"
+          echo "apk_path=$OUT_APK" >> "$GITHUB_OUTPUT"
+          ls -lh "$OUT_APK"
+
+      - name: Create GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag_name }}
+          name: ${{ steps.meta.outputs.release_title }}
+          body: |
+            Automated build of **${{ steps.meta.outputs.release_title }}** from `${{ github.repository }}`.
+
+            Includes:
+            - App rebranded to **call**
+            - Developer email updated to `walusimbileon2@gmail.com`
+            - **Donate to SGSS** (`https://donate-to-sgss.pages.dev/`)
+            - GitHub social link updated to `https://github.com/Walusimbi-Leon` (Reddit & Telegram removed)
+          files: ${{ steps.apk.outputs.apk_path }}
+          draft: false
+          prerelease: false

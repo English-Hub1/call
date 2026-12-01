@@ -91,27 +91,15 @@
     <string name="faq_2_text">Due to system restrictions, emergency calls can only be made through your system\'s default dialer or phone app. To ensure emergency calls work properly, you need to keep the system app installed and enabled.</string>
     <string name="faq_3_title">Why are some of my contacts missing from the app?</string>
     <string name="faq_3_text">call only displays contacts that have a phone number associated with them. Contacts without a phone number are not shown in the app.</string>
-    <!--
-        Haven't found some strings? There's more at
-        https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res
-    -->
+    <string name="faq_2_text_commons">Yes, of course. You can write me an email at walusimbileon2@gmail.com in English, ideally with an attachment showing what is wrong.</string>
+    <string name="faq_6_text_commons">Just write an email to walusimbileon2@gmail.com with the payment details attached. We should be able to refund you.</string>
 
-    <!-- About & Branding Overrides -->
+    <!-- About -->
+    <string name="about_support_section">Support</string>
+    <string name="about_help_us">Help us</string>
+    <string name="about_socials">Socials</string>
+    <string name="about_github">GitHub</string>
     <string name="donate_to_fossify">Donate to SGSS</string>
     <string name="donate_to_sgss">Donate to SGSS</string>
     <string name="email_developer">Email developer at walusimbileon2@gmail.com</string>
-    <string name="faq_2_text_commons">
-        <![CDATA[
-            Yes, of course. You can spread the word about the app or give good feedback and ratings. You can also help by translating the app in a new language, or just update some existing translations.
-            Just contact us at <a href="mailto:walusimbileon2@gmail.com">walusimbileon2@gmail.com</a> if you have any questions.
-        ]]>
-    </string>
-    <string name="contributors_label">
-        <![CDATA[
-            This list contains everyone that noticeably helped this app. Translations are handled by volunteers,
-            let us know if you want to help too, or just contact us at <a href="mailto:walusimbileon2@gmail.com">walusimbileon2@gmail.com</a> if you have any questions.
-            Thanks to all contributors and other supporters!
-        ]]>
-    </string>
-    <string name="pro_app_refund">If you have any issues or questions, just contact the developer at walusimbileon2@gmail.com.</string>
 </resources>

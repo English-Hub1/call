@@ -560,32 +560,8 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun launchAbout() {
-        val licenses = LICENSE_GLIDE or LICENSE_INDICATOR_FAST_SCROLL or LICENSE_AUTOFITTEXTVIEW
-
-        val faqItems = arrayListOf(
-            FAQItem(R.string.faq_1_title, R.string.faq_1_text),
-            FAQItem(R.string.faq_2_title, R.string.faq_2_text),
-            FAQItem(R.string.faq_3_title, R.string.faq_3_text),
-            FAQItem(R.string.faq_9_title_commons, R.string.faq_9_text_commons)
-        )
-
-        if (resources.getBoolean(R.bool.is_google_play_build)) {
-            faqItems.add(FAQItem(R.string.faq_2_title_commons, R.string.faq_2_text_commons))
-            faqItems.add(FAQItem(R.string.faq_6_title_commons, R.string.faq_6_text_commons))
-        }
-
-        Intent(applicationContext, AboutActivity::class.java).apply {
-            putExtra(org.fossify.commons.helpers.APP_ICON_IDS, getAppIconIDs())
-            putExtra(org.fossify.commons.helpers.APP_LAUNCHER_NAME, getAppLauncherName())
-            putExtra(org.fossify.commons.helpers.APP_NAME, getString(R.string.app_name))
-            putExtra(org.fossify.commons.helpers.APP_LICENSES, licenses)
-            putExtra(org.fossify.commons.helpers.APP_VERSION_NAME, BuildConfig.VERSION_NAME)
-            putExtra(org.fossify.commons.helpers.APP_PACKAGE_NAME, packageName)
-            putExtra(org.fossify.commons.helpers.APP_REPOSITORY_NAME, getRepositoryName())
-            putExtra(org.fossify.commons.helpers.APP_FAQ, faqItems)
-            putExtra(org.fossify.commons.helpers.SHOW_FAQ_BEFORE_MAIL, true)
-            startActivity(this)
-        }
+        hideKeyboard()
+        startActivity(Intent(applicationContext, AboutActivity::class.java))
     }
 
     private fun showSortingDialog(showCustomSorting: Boolean) {
