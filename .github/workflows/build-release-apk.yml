@@ -11,11 +11,6 @@ on:
         description: 'Display name prefix for the release title'
         required: false
         default: 'Call'
-  push:
-    branches: [ main ]
-    paths:
-      - 'app/**'
-      - '.github/workflows/build-release-apk.yml'
 
 concurrency:
   group: release-${{ github.ref }}
