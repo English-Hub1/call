@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest an idea for SGSS Phone
+labels: [feature request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping us improve SGSS Phone by suggesting a feature!
+  - type: textarea
+    id: description
+    attributes:
+      label: Feature description
+      placeholder: Describe the feature you would like added.
+    validations:
+      required: true
